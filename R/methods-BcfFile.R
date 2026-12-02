@@ -154,10 +154,10 @@ setMethod(scanBcfHeader, "BcfFile",
                  FORMAT=character(),
                  GENO=list(
                    PL=list(),
-                   DP=structure(integer(0), .Dim=c(0L, 0L)),
-                   GQ=structure(integer(0), .Dim=c(0L, 0L)),
-                   SP=structure(integer(0), .Dim=c(0L, 0L)),
-                   GT=structure(character(0), .Dim=c(0L, 0L)),
+                   DP=structure(integer(0), dim=c(0L, 0L)),
+                   GQ=structure(integer(0), dim=c(0L, 0L)),
+                   SP=structure(integer(0), dim=c(0L, 0L)),
+                   GT=structure(character(0), dim=c(0L, 0L)),
                    GL=list()),
                  RecordsPerRange=integer())
     if (!identical(character(), bcfGeno(param))) {

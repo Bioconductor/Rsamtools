@@ -175,9 +175,9 @@ qnameSuffixStart(object, ...) <- value
       extracted from the header; see \code{\link{scanBam}} for
       additional detail.}
 
-    \item{filter}{A \code{\link{FilterRules}} instance. Functions in the
-      \code{FilterRules} instance should expect a single \code{DataFrame}
-      argument representing all information specified by
+    \item{filter}{A \code{\link[S4Vectors]{FilterRules}} instance.
+      Functions in the \code{FilterRules} instance should expect a single
+      \code{DataFrame} argument representing all information specified by
       \code{param}. Each function must return a \code{logical} vector,
       usually of length equal to the number of rows of the
       \code{DataFrame}. Return values are used to include (when
@@ -255,7 +255,7 @@ qnameSuffixStart(object, ...) <- value
 \section{Functions and methods}{
 
   \code{BamFileList} inherits additional methods from
-  \code{\link{RsamtoolsFileList}} and \code{\link{SimpleList}}.
+  \code{\link{RsamtoolsFileList}} and \code{\link[S4Vectors]{SimpleList}}.
 
   Opening / closing:
   \describe{
@@ -302,7 +302,7 @@ qnameSuffixStart(object, ...) <- value
       \code{\link{scanBamHeader}}.}
 
     \item{seqinfo, seqnames, seqlength}{Visit the path in
-      \code{path(file)}, returning a \code{\linkS4class{Seqinfo}},
+      \code{path(file)}, returning a \code{\link[Seqinfo]{Seqinfo}},
       character, or named integer vector containing information on the
       anmes and / or lengths of each sequence. Seqnames are ordered
       as they appear in the file.}

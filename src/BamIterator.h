@@ -84,7 +84,8 @@ public:
         bam_data((BAM_DATA) NULL), bindex(bindex),
         bam((bam1_t *) NULL), iter_done(false)
     {
-        (void) bam_seek(bfile, 0, 0);
+        if (bgzf_seek(bfile, 0, 0) < 0)
+            Rf_error("[internal] bgzf_seek() failed");
         header = bam_header_read(bfile);
     }
 

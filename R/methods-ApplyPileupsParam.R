@@ -6,8 +6,9 @@ setMethod(.validity, "ApplyPileupsParam", function(object) {
         msg <- c(msg, "'flag' not from scanBamFlag()")
     len1elts <- c("minBaseQuality", "minMapQuality", "minDepth",
                   "maxDepth", "yieldSize", "yieldBy", "yieldAll")
-    ok <- 1L == sapply(len1elts,
+    ok <- 1L == vapply(len1elts,
             function(x, obj) length(slot(obj, x)),
+            integer(1),
             object)
     if (!all(ok))
         msg <- c(msg,

@@ -54,7 +54,7 @@ setMethod(path, "RsamtoolsFileList",
 setMethod(index, "RsamtoolsFileList",
     function(object, ...)
 {
-    sapply(object, index, ...)
+    vapply(object, index, character(1), ...)
 })
 
 setReplaceMethod("index", "RsamtoolsFileList",
@@ -83,7 +83,7 @@ setReplaceMethod("yieldSize", "RsamtoolsFileList",
 setMethod(isOpen, "RsamtoolsFileList", 
     function(con, rw="") 
 {
-    sapply(as.list(con), isOpen, rw="read")
+    vapply(as.list(con), isOpen, logical(1), rw="read")
 })
 
 open.RsamtoolsFileList <-
@@ -107,7 +107,7 @@ setMethod(names, "RsamtoolsFileList",
 {
     nms <- callNextMethod()
     if (is.null(nms))
-        nms <- sapply(x, function(elt) basename(path(elt)))
+        nms <- vapply(x, function(elt) basename(path(elt)), character(1))
     nms
 })
 
@@ -132,6 +132,6 @@ setMethod(countBam, "BamFileList",
 setMethod(mergeBam, "BamFileList",
     function(files, destination, ...)
 {
-    files <- sapply(files, path)
+    files <- vapply(files, path, character(1))
     mergeBam(files, destination, ...)
 })

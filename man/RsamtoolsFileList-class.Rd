@@ -59,7 +59,7 @@
 \section{Functions and methods}{
 
   This class inherits functions and methods for subseting, updating, and
-  display from the \code{\link{SimpleList}} class.
+  display from the \code{\link[S4Vectors]{SimpleList}} class.
 
   Methods:
   \describe{

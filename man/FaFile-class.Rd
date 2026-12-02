@@ -95,8 +95,8 @@ FaFileList(...)
   \item{asNA}{logical indicating if missing output should be NA or
     character()}
 
-  \item{param}{An optional \code{\linkS4class{GRanges}} or
-    \code{\linkS4class{IntegerRangesList}} instance to select reads (and
+  \item{param}{An optional \code{\link[GenomicRanges]{GRanges}} or
+    \code{\link[IRanges]{IntegerRangesList}} instance to select reads (and
     sub-sequences) for input. See Methods, below.}
 
   \item{...}{Additional arguments. \itemize{
@@ -117,16 +117,16 @@ FaFileList(...)
   \item{as}{A character(1) vector indicating the type of object to
     return. \itemize{
 
-      \item For \code{scanFaIndex}, default \code{GRangesList}, with
-      index information from each file is returned as an element of the
-      list.
+      \item For \code{scanFaIndex}, default
+      \code{\link[GenomicRanges]{GRangesList}}, with index information
+      from each file is returned as an element of the list.
 
       \item For \code{scanFa}, default \code{DNAStringSet}.
 
     }
 
-  \code{GRangesList}, index information is collapsed across files into
-  the unique index elements.}
+  \code{\link[GenomicRanges]{GRangesList}}, index information is
+  collapsed across files into the unique index elements.}
 
 }
 
@@ -146,7 +146,7 @@ FaFileList(...)
 \section{Functions and methods}{
 
   \code{FaFileList} inherits methods from
-  \code{\link{RsamtoolsFileList}} and \code{\link{SimpleList}}.
+  \code{\link{RsamtoolsFileList}} and \code{\link[S4Vectors]{SimpleList}}.
 
   Opening / closing:
   \describe{
@@ -178,7 +178,7 @@ FaFileList(...)
 
     \item{scanFaIndex}{Read the sequence names and and widths of
       recorded in an indexed fasta file, returning the information as a
-      \code{\linkS4class{GRanges}} object.}
+      \code{\link[GenomicRanges]{GRanges}} object.}
 
     \item{seqinfo}{Consult the index file for defined sequences
       (\code{seqlevels()}) and lengths (\code{seqlengths()}).}
@@ -186,7 +186,7 @@ FaFileList(...)
     \item{countFa}{Return the number of records in the fasta file.}
 
     \item{scanFa}{Return the sequences indicated by \code{param} as a
-      \code{\linkS4class{DNAStringSet}} instance. \code{seqnames(param)}
+      \code{\link[Biostrings]{DNAStringSet}} instance. \code{seqnames(param)}
       selects the sequences to return; \code{start(param)} and
       \code{end{param}} define the (1-based) region of the sequence to
       return. Values of \code{end(param)} greater than the width of the
@@ -204,9 +204,9 @@ FaFileList(...)
       will reverse complement sequences selected from the minus strand.
 
       For the \code{FaFileList} method, the \code{param} argument must
-      be a \code{GRangesList} of the same length as \code{file},
-      creating a one-to-one mapping between the ith element of
-      \code{file} and the ith element of \code{param}; the return type
+      be a \code{\link[GenomicRanges]{GRangesList}} of the same length
+      as \code{file}, creating a one-to-one mapping between the ith element
+      of \code{file} and the ith element of \code{param}; the return type
       is a \code{SimpleList} of \code{DNAStringSet} instances, with
       elements of the list in the same order as the input elements.}
 

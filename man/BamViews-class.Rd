@@ -85,13 +85,13 @@ bamDirname(x, ...) <- value
   \item{bamIndicies}{A character() vector of BAM index file path names,
     \emph{without} the \sQuote{.bai} extension.}
 
-  \item{bamSamples}{A \code{\linkS4class{DataFrame}} instance with as
+  \item{bamSamples}{A \code{\link[S4Vectors]{DataFrame}} object with as
 	many rows as \code{length(bamPaths)}, containing sample information
 	associated with each path.}
 
-  \item{bamRanges}{Missing or a \code{\linkS4class{GRanges}} instance with
-        ranges defined on the reference chromosomes of the BAM files. Ranges
-        are \emph{not} validated against the BAM files.}
+  \item{bamRanges}{Missing or a \code{\link[GenomicRanges]{GRanges}} instance
+        with ranges defined on the reference chromosomes of the BAM files.
+        Ranges are \emph{not} validated against the BAM files.}
 
   \item{bamExperiment}{A list() containing additional information about
 	the experiment.}
@@ -140,11 +140,11 @@ bamDirname(x, ...) <- value
 
   \item{bamIndicies}{A character() vector of BAM index path names.}
 
-  \item{bamSamples}{A \code{\linkS4class{DataFrame}} instance with as
+  \item{bamSamples}{A \code{\link[S4Vectors]{DataFrame}} object with as
 	many rows as \code{length(bamPaths)}, containing sample information
 	associated with each path.}
 
-  \item{bamRanges}{A \code{\linkS4class{GRanges}} instance with
+  \item{bamRanges}{A \code{\link[GenomicRanges]{GRanges}} instance with
 	ranges defined on the spaces of the BAM files. Ranges are \emph{not}
 	validated against the BAM files.}
 
@@ -173,21 +173,21 @@ bamDirname(x, ...) <- value
 	\item{bamIndicies}{Returns a character() vector of BAM index path
       names.}
 
-	\item{bamSamples}{Returns a \code{\linkS4class{DataFrame}} instance
+	\item{bamSamples}{Returns a \code{\link[S4Vectors]{DataFrame}} object
 	  with as many rows as \code{length(bamPaths)}, containing sample
 	  information associated with each path.}
 
-	\item{bamSamples<-}{Assign a \code{\linkS4class{DataFrame}} instance
+	\item{bamSamples<-}{Assign a \code{\link[S4Vectors]{DataFrame}} object
 	  with as many rows as \code{length(bamPaths)}, containing sample
 	  information associated with each path.}
 
-	\item{bamRanges}{Returns a \code{\linkS4class{GRanges}} instance
-	  with ranges defined on the spaces of the BAM files. Ranges are
-	  \emph{not} validated against the BAM files.}
+	\item{bamRanges}{Returns a \code{\link[GenomicRanges]{GRanges}}
+          instance with ranges defined on the spaces of the BAM files. Ranges
+          are \emph{not} validated against the BAM files.}
 
-	\item{bamRanges<-}{Assign a \code{\linkS4class{GRanges}} instance
-	  with ranges defined on the spaces of the BAM files. Ranges are
-	  \emph{not} validated against the BAM files.}
+	\item{bamRanges<-}{Assign a \code{\link[GenomicRanges]{GRanges}}
+          instance with ranges defined on the spaces of the BAM files. Ranges
+          are \emph{not} validated against the BAM files.}
 
 	\item{bamExperiment}{Returns a list() containing additional
 	  information about the experiment.}
