@@ -296,7 +296,7 @@ phred2ASCIIOffset(phred=integer(),
 
   \itemize{
 
-    \item{\code{query_bins} vs. \code{left_bins}:}{
+    \item{\code{query_bins} vs. \code{left_bins}:
 
       BAM files store sequence data from the 5' end to the 3' end
       (regardless of to which strand the read aligns). That means for

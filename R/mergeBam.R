@@ -6,7 +6,7 @@ setMethod(mergeBam, "character",
 {
     tryCatch({
 
-        files <- sapply(files, .normalizePath)
+        files <- vapply(files, .normalizePath, character(1))
         destination <- .normalizePath(destination)
         region <- local({
             x <- as(region, "GRanges")

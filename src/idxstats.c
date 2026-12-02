@@ -17,7 +17,8 @@ SEXP idxstats_bamfile(SEXP ext)
     _checkext(ext, BAMFILE_TAG, "idxstats");
     bfile = BAMFILE(ext);
     fp = bfile->file->x.bam;
-    (void) bam_seek(fp, 0, 0);
+    if (bgzf_seek(fp, 0, 0) < 0)
+        Rf_error("[internal] bgzf_seek() failed");
     header = bam_header_read(fp);
     idx = bfile->index;
     n = hts_idx_get_n(idx);

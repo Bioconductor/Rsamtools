@@ -135,7 +135,8 @@ class BamRangeIterator : public BamIterator {
             it->second.mate(complete, target_len);
             
         BamIterator::finalize_inprogress(bfile);
-        (void) bam_seek(bfile, pos, SEEK_SET);
+        if (bgzf_seek(bfile, pos, SEEK_SET) < 0)
+            Rf_error("[internal] bgzf_seek() failed");
     }
 
 public:

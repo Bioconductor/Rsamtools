@@ -94,7 +94,7 @@ bcfMode(object)
 \section{Functions and methods}{
 
   \code{BcfFileList} inherits methods from
-  \code{\link{RsamtoolsFileList}} and \code{\link{SimpleList}}.
+  \code{\link{RsamtoolsFileList}} and \code{\link[S4Vectors]{SimpleList}}.
 
   Opening / closing:
   \describe{

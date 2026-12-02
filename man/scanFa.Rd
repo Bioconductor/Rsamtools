@@ -48,8 +48,8 @@ scanFa(file, param, ...,
 
   \item{file}{A character(1) vector containing the fasta file path.}
 
-  \item{param}{An optional \code{\linkS4class{GRanges}} or
-    \code{\linkS4class{IntegerRangesList}} instance to select reads (and
+  \item{param}{An optional \code{\link[GenomicRanges]{GRanges}} or
+    \code{\link[IRanges]{IntegerRangesList}} instance to select reads (and
     sub-sequences) for input.}
 
   \item{as}{A character(1) vector indicating the type of object to
@@ -68,13 +68,14 @@ scanFa(file, param, ...,
 
   \code{scanFaIndex} reads the sequence names and and widths of recorded
   in an indexed fasta file, returning the information as a
-  \code{\linkS4class{GRanges}} object.
+  \code{\link[GenomicRanges]{GRanges}} object.
 
   \code{countFa} returns the number of records in the fasta file.
 
   \code{scanFa} return the sequences indicated by \code{param} as a
-  \code{\linkS4class{DNAStringSet}}, \code{\linkS4class{RNAStringSet}},
-  \code{\linkS4class{AAStringSet}} instance. \code{seqnames(param)}
+  \code{\link[Biostrings]{DNAStringSet}},
+  \code{\link[Biostrings]{RNAStringSet}},
+  \code{\link[Biostrings]{AAStringSet}} instance. \code{seqnames(param)}
   selects the sequences to return; \code{start(param)} and
   \code{end{param}} define the (1-based) region of the sequence to
   return. Values of \code{end(param)} greater than the width of the

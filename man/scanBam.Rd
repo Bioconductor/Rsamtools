@@ -97,8 +97,8 @@ mergeBam(files, destination, ...)
   \item{overwrite}{A logical(1) indicating whether the destination
     can be over-written if it already exists.}
 
-  \item{filter}{A \code{\link{FilterRules}} instance allowing users to
-    filter BAM files based on arbitrary criteria, as described below.}
+  \item{filter}{A \code{\link[S4Vectors]{FilterRules}} instance allowing
+    users to filter BAM files based on arbitrary criteria, as described below.}
 
   \item{indexDestination}{A logical(1) indicating whether the created
     destination file should also be indexed.}

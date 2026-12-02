@@ -299,7 +299,8 @@ static int _scan_bam_all(BAM_DATA bd, bam_fetch_f parse1,
     const int yieldSize = bd->yieldSize;
     int yield = 0;
 
-    (void) bam_seek(bfile->file->x.bam, bfile->pos0, SEEK_SET);
+    if (bgzf_seek(bfile->file->x.bam, bfile->pos0, SEEK_SET) < 0)
+        Rf_error("[internal] bgzf_seek() failed");
     if (bd->asMates) {
         yield = _samread_mate(bfile, bd, yieldSize, parse1_mate);
     } else {

@@ -148,8 +148,8 @@ bamFlagTest(flag, value)
     mapping quality to include. BAM records with mapping qualities less
     than \code{mapqFilter} are discarded.}
 
-  \item{which}{A \code{\linkS4class{GRanges}},
-    \code{\linkS4class{IntegerRangesList}}, or any object that can be
+  \item{which}{A \code{\link[GenomicRanges]{GRanges}},
+    \code{\link[IRanges]{IntegerRangesList}}, or any object that can be
     coerced to a \code{IntegerRangesList}, or missing object, from which
     a \code{IRangesList} instance will be constructed. Names of the
     \code{IRangesList} correspond to reference sequences, and ranges to
