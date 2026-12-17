@@ -93,7 +93,7 @@ test_TabixFile_header_remote <- function()
 
     obs <- headerTabix(fl)
     checkIdentical("22", obs$seqnames)
-    exp <- structure(c(1L, 2L, 0L), .Names = c("seq", "start", "end"))
+    exp <- structure(c(1L, 2L, 0L), names = c("seq", "start", "end"))
     checkIdentical(exp, obs$indexColumns)
     checkIdentical(0L, obs$skip)
     checkIdentical("#", obs$comment)

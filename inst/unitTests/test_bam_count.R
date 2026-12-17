@@ -57,12 +57,12 @@ test_idxstatsBam <- function()
     target = structure(
         list(
             seqnames = structure(
-                1:3, .Label = c("*", "seq1", "seq2"), class = "factor"
+                1:3, levels = c("*", "seq1", "seq2"), class = "factor"
             ),
             seqlength = c(0L, 1575L, 1584L),
             mapped = c(0L, 1482, 1789),
             unmapped = c(0, 19, 17)),
-        .Names = c("seqnames", "seqlength", "mapped", "unmapped"),
+        names = c("seqnames", "seqlength", "mapped", "unmapped"),
         row.names = c(NA, -3L), class = "data.frame")
     checkIdentical(target, idxstatsBam(fl))
 

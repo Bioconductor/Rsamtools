@@ -43,7 +43,7 @@ test_BcfFile_scanBcfHeader <- function()
         structure(list(Reference = character(0), Sample =
                        character(0), Header =
                        "##FORMAT=<ID=GD,Number=1,Type=Float,Description=\"alleles [0,2]\">"),
-                       .Names = c("Reference", "Sample", "Header"))
+                       names = c("Reference", "Sample", "Header"))
     checkTrue(validObject(Rsamtools:::.bcfHeaderAsSimpleList(header)))
 }
 
