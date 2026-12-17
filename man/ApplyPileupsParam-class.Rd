@@ -34,6 +34,10 @@
   what fields and which records  are used to calculate pile-ups, and to
   influence the values returned.
 
+  \code{ApplyPileupsParam} was used with \code{applyPileups()}, which
+  is defunct. Use \code{\link{pileup}} with a \code{\link{PileupParam}}
+  instead.
+
 }
 
 \usage{
@@ -215,9 +219,11 @@ plpYieldSize(object) <- value
 }
 \author{Martin Morgan}
 
-\seealso{\link{applyPileups}.}
+\seealso{\code{\link{pileup}}, \code{\link{PileupParam}}.}
 
 \examples{
-example(applyPileups)
+param <- ApplyPileupsParam(minDepth=10L, what="seq")
+param
+plpMinDepth(param)
 }
 \keyword{classes}

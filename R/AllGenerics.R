@@ -139,8 +139,7 @@ setGeneric(".asRegions", function(x) standardGeneric(".asRegions"))
 setGeneric("applyPileups",
            function(files, FUN, ..., param)
            {
-               .Deprecated("pileup")
-               standardGeneric("applyPileups")
+               .Defunct("pileup")
            },
            signature=c("files", "param"))
 
