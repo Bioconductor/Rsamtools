@@ -1,3 +1,10 @@
+CHANGES IN VERSION 2.32
+-----------------------
+
+DEPRECATED AND DEFUNCT
+
+    o applyPileups() is defunct. Use pileup() with a PileupParam instead.
+
 CHANGES IN VERSION 2.16
 -----------------------
 

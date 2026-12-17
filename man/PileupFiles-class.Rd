@@ -11,8 +11,6 @@
 \alias{plpFiles}
 \alias{plpParam}
 % methods
-\alias{applyPileups,PileupFiles,ApplyPileupsParam-method}
-\alias{applyPileups,PileupFiles,missing-method}
 \alias{show,PileupFiles-method}
 
 \title{Represent BAM files for pileup summaries.}
@@ -21,6 +19,10 @@
 
   Use \code{PileupFiles()} to create a reference to BAM files (and
   their indicies), to be used for calculating pile-up summaries.
+
+  \code{PileupFiles} was used with \code{applyPileups()}, which is
+  defunct. Use \code{\link{pileup}} with a \code{\link{PileupParam}}
+  instead.
 
 }
 
@@ -40,10 +42,6 @@ PileupFiles(files, ..., param=ApplyPileupsParam())
 plpFiles(object)
 plpParam(object)
 
-## actions
-\S4method{applyPileups}{PileupFiles,missing}(files, FUN, ..., param)
-\S4method{applyPileups}{PileupFiles,ApplyPileupsParam}(files, FUN, ..., param)
-
 ## display
 \S4method{show}{PileupFiles}(object)
 
@@ -55,16 +53,11 @@ plpParam(object)
     \code{list} of \code{BamFile} instances representing files to be
     included in the pileup. Using a \code{list} of \code{BamFile} allows
     indicies to be specified when these are in non-standard format. All
-    elements of \code{\ldots} must be the same type.
-
-    For \code{applyPileups,PileupFiles-method}, a \code{PileupFiles}
-    instance.}
+    elements of \code{\ldots} must be the same type.}
 
   \item{\ldots}{Additional arguments, currently ignored.}
 
   \item{con, object}{An instance of \code{PileupFiles}.}
-
-  \item{FUN}{A function of one argument; see \code{\link{applyPileups}}.}
 
   \item{param}{An instance of \code{\link{ApplyPileupsParam}}, 
     to select which records to include in the pileup, and which summary
@@ -125,12 +118,6 @@ plpParam(object)
   Methods:
   \describe{
 
-    \item{applyPileups}{Calculate the pileup across all files in
-      \code{files} according to criteria in \code{param} (or
-      \code{plpParam(files)} if \code{param} is missing), invoking
-      \code{FUN} on each range or collection of positions. See
-      \code{\link{applyPileups}}.}
-
     \item{show}{Compactly display the object.}
 
   }
@@ -139,8 +126,14 @@ plpParam(object)
 
 \author{Martin Morgan}
 
+\seealso{\code{\link{pileup}}, \code{\link{PileupParam}}.}
+
 \examples{
-example(applyPileups)
+fl <- system.file("extdata", "ex1.bam", package="Rsamtools",
+                  mustWork=TRUE)
+plf <- PileupFiles(c(fl, fl))
+plf
+plpParam(plf)
 }
 
 \keyword{classes}
