@@ -8,8 +8,8 @@ TEMPORARY_DISABLED_test_applyPileups_byRange <- function()
     which <- GRanges(c("seq1", "seq2"), IRanges(c(1000, 1000), 2000))
     param <- ApplyPileupsParam(which=which)
     res <- applyPileups(fls, fun, param=param)
-    exp <- list(structure(570L, .Names = "seq1"),
-                structure(568L, .Names = "seq2"))
+    exp <- list(structure(570L, names = "seq1"),
+                structure(568L, names = "seq2"))
     checkIdentical(exp, res)
 
     fls <- PileupFiles(c(fl, fl), param=param)
@@ -24,8 +24,8 @@ TEMPORARY_DISABLED_test_applyPileups_byRange_yieldAll <- function()
                      IRanges(c(1000, 1000), c(2000, 1500)))
     param <- ApplyPileupsParam(which=which, yieldAll=TRUE)
     res <- applyPileups(fls, function(x) x$seqnames, param=param)
-    exp <- list(structure(1001L, .Names = "seq1"),
-                structure(501L, .Names = "seq2"))
+    exp <- list(structure(1001L, names = "seq1"),
+                structure(501L, names = "seq2"))
     checkIdentical(exp, res)
     res <- applyPileups(fls, function(x) x$pos, param=param)
     checkIdentical(list(1000:2000, 1000:1500), res)
@@ -39,7 +39,7 @@ TEMPORARY_DISABLED_test_applyPileups_byPosition <- function()
     param <-
         ApplyPileupsParam(which=which, yieldSize=2000L, yieldBy="position")
     res <- applyPileups(fls, fun, param=param)
-    exp <- list(structure(c(570L, 568L), .Names = c("seq1", "seq2")))
+    exp <- list(structure(c(570L, 568L), names = c("seq1", "seq2")))
     checkIdentical(exp, res)
 
     res <- applyPileups(fls, function(x) sum(x$seq[,1,]), param=param)
@@ -48,9 +48,9 @@ TEMPORARY_DISABLED_test_applyPileups_byPosition <- function()
     param <-
         ApplyPileupsParam(which=which, yieldSize=500L, yieldBy="position")
     res <- applyPileups(fls, fun, param=param)
-    exp <- list(structure(500L, .Names = "seq1"),
-                structure(c(70L, 430L), .Names = c("seq1", "seq2")),
-                structure(138L, .Names = "seq2"))
+    exp <- list(structure(500L, names = "seq1"),
+                structure(c(70L, 430L), names = c("seq1", "seq2")),
+                structure(138L, names = "seq2"))
     checkIdentical(exp, res)
 
     res <- applyPileups(fls, function(x) sum(x$seq[,1,]), param=param)
@@ -95,9 +95,9 @@ TEMPORARY_DISABLED_test_applyPileups_byPosition_yieldAll <- function() {
                                IRanges(seq(10, 110, by=10), width=1), "+"),
                                yieldBy="position", yieldAll=TRUE, yieldSize=5)
     seqnames <- applyPileups(fls, function(x) x$seqnames, param=param)
-    exp <- list(structure(5L, .Names = "seq1"),
-                structure(5L, .Names = "seq1"),
-                structure(1L, .Names = "seq1"))
+    exp <- list(structure(5L, names = "seq1"),
+                structure(5L, names = "seq1"),
+                structure(1L, names = "seq1"))
     checkIdentical(exp, seqnames)
     pos <- applyPileups(fls, function(x) x$pos, param=param)
     checkIdentical(c(5L, 5L, 1L), sapply(pos, length))
@@ -159,7 +159,7 @@ TEMPORARY_DISABLED_test_applyPileups_skip_inserts <- function() {
                      param=param)
 
     obs <- structure(c(19, 12, 18, 26, 0),
-                     .Names = c("A", "C", "G", "T", "N"))
+                     names = c("A", "C", "G", "T", "N"))
     checkIdentical(obs, res[[1]])
 
     res <-
@@ -171,7 +171,7 @@ TEMPORARY_DISABLED_test_applyPileups_skip_inserts <- function() {
     param <- ApplyPileupsParam(which=GRanges("seq1", IRanges(1, 1000000)),
                                yieldAll=TRUE, what="seq")
     obs <- structure(c(19, 12, 18, 26, 0),
-                     .Names = c("A", "C", "G", "T", "N"))
+                     names = c("A", "C", "G", "T", "N"))
     res <-
         applyPileups(PileupFiles(fl), function(x) length(x$pos),
                      param=param)

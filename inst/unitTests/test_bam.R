@@ -51,11 +51,11 @@ test_scanBam <- function()
     exp <- structure(c(11L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L), .Dim
                      = 9L, .Dimnames = structure(list( c("1", "2",
                      "3", "4", "6", "37", "112", "283", "2804"
-                     )), .Names = ""), class = "table")
+                     )), names = ""), class = "table")
     checkIdentical(exp, table(table(res[["cigar"]])))
 
     exp <- structure(c(1647L, 1624L, 0L, 36L), .Dim = 4L, .Dimnames =
-                     structure(list( c(levels(strand()), NA)), .Names =
+                     structure(list( c(levels(strand()), NA)), names =
                      ""), class = "table")
     checkIdentical(exp, table(res[["strand"]], useNA="always"))
 
@@ -63,23 +63,23 @@ test_scanBam <- function()
                        714L, 18L, 858L, 12L, 5L), .Dim = 14L,
                        .Dimnames = structure(list(c("69", "73", "83",
                        "89", "99", "117", "121", "133", "137", "147",
-                       "153", "163", "181", "185")), .Names = ""),
+                       "153", "163", "181", "185")), names = ""),
                        class = "table")
     checkIdentical(exp, table(res[["flag"]]))
 
     exp <- structure(c(6L, 37L, 2865L, 285L, 114L), .Dim = 5L,
                      .Dimnames = structure(list( c("33", "34", "35",
-                     "36", "40")), .Names = ""), class = "table")
+                     "36", "40")), names = ""), class = "table")
     checkIdentical(exp, table(width(res[["seq"]])))
     exp <- structure(c(40144L, 23398L, 20735L, 32135L, 139L),
-                     .Names = c("A", "C", "G", "T", "other"))
+                     names = c("A", "C", "G", "T", "other"))
     checkIdentical(exp,
                    alphabetFrequency(res[["seq"]], collapse=TRUE,
                                      baseOnly=TRUE))
     exp <- structure(c(263, 1, 20, 178, 577, 163, 195, 287, 286, 853,
                        290, 367, 424, 340, 395, 604, 601, 694, 898,
                        784, 1215, 2298, 1814, 1889, 3330, 10633,
-                       80537, 6444, 150, 18, 3), .Names = c("!", "#",
+                       80537, 6444, 150, 18, 3), names = c("!", "#",
                        "$", "%", "&", "'", "(", ")", "*", "+", ",",
                        "-", ".", "/", "0", "1", "2", "3", "4", "5",
                        "6", "7", "8", "9", ":", ";", "<", "=", ">",
@@ -102,7 +102,7 @@ test_scanBam_which <- function()
     for (i in seq_along(res)) .check1(res[[i]])
 
     exp <- structure(c(612L, 1169L, 642L),
-                     .Names = c("seq1:1000-2000", "seq2:100-1000",
+                     names = c("seq1:1000-2000", "seq2:100-1000",
                      "seq2:1000-2000"))
     checkIdentical(exp,
                    sapply(res, function(x) unique(sapply(x, length))))
@@ -122,7 +122,7 @@ test_scanBam_which_bounds <- function()
     for (i in seq_along(res)) .check1(res[[i]])
 
     exp <- structure(c(612L, 1169L, 642L),
-                     .Names = c("seq1:1000-2000", "seq2:100-1000",
+                     names = c("seq1:1000-2000", "seq2:100-1000",
                      "seq2:1000-2000"))
     checkIdentical(exp,
                    sapply(res, function(x) unique(sapply(x, length))))
@@ -151,7 +151,7 @@ test_scanBam_which_order <- function()
     res <- scanBam(fl, param=p1)
     checkIdentical("list", class(res))
     exp <- structure(c(642L, 1169L, 612L),
-                     .Names = c( "seq2:1000-2000", "seq2:100-1000",
+                     names = c( "seq2:1000-2000", "seq2:100-1000",
                        "seq1:1000-2000"))
     obs <- sapply(res, function(x) unique(sapply(x, length)))
     checkIdentical(exp, obs)
@@ -202,7 +202,7 @@ test_scanBam_what <- function()
     checkIdentical(4L, length(res1))
 
     exp <- structure(c("factor", "factor", "integer", "integer"),
-                     .Names = c("rname", "strand", "pos", "qwidth"))
+                     names = c("rname", "strand", "pos", "qwidth"))
     checkIdentical(exp, sapply(res1, class))
     checkIdentical(3307L, unique(sapply(res1, length)))
 }
@@ -252,7 +252,7 @@ test_scanBam_index <- function()
     for (i in seq_along(res)) .check1(res[[i]])
 
     exp <- structure(c(612L, 1169L, 642L),
-                     .Names = c("seq1:1000-2000", "seq2:100-1000",
+                     names = c("seq1:1000-2000", "seq2:100-1000",
                      "seq2:1000-2000"))
     checkIdentical(exp,
                    sapply(res, function(x) unique(sapply(x, length))))
@@ -303,7 +303,7 @@ test_scanBam_tag <- function()
     checkTrue(all(1000L == sapply(bam, length)))
     exp <- structure(c(818L, 117L, 27L, 10L, 11L, 4L, 1L, 1L, 11L),
                      .Dim = 9L, .Dimnames = structure(list( c("0",
-                     "1", "2", "3", "4", "5", "6", "7", NA)), .Names =
+                     "1", "2", "3", "4", "5", "6", "7", NA)), names =
                      ""), class = "table")
     checkIdentical(exp, table(bam[["NM"]], useNA="always"))
 }
